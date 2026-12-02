@@ -1,7 +1,7 @@
 -- [nfnl] fnl/plugins/luasnip.fnl
 local function setup()
   local ls = require("luasnip")
-  local supermaven = require("supermaven-nvim.completion_preview")
+  local minuet = require("minuet.virtualtext")
   local snippets = require("config.snippets")
   ls.config.set_config({updateevents = "TextChanged,TextChangedI", enable_autosnippets = false, history = false})
   snippets.setup()
@@ -17,8 +17,8 @@ local function setup()
     if ls.jumpable(-1) then
       return ls.jump(-1)
     else
-      if supermaven.has_suggestion() then
-        return supermaven.on_accept_suggestion_word()
+      if minuet.action.is_visible() then
+        return minuet.action.accept_word()
       else
         return nil
       end
@@ -34,4 +34,4 @@ local function setup()
   end
   return vim.keymap.set({"i", "s"}, "<c-l>", _6_, {desc = "LuaSnip choices", silent = true})
 end
-return {"L3MON4D3/LuaSnip", config = setup, dependencies = {"supermaven-inc/supermaven-nvim"}, event = "VeryLazy"}
+return {"L3MON4D3/LuaSnip", config = setup, dependencies = {"milanglacier/minuet-ai.nvim"}, event = "VeryLazy"}
